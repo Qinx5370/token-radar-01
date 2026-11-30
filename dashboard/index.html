@@ -1,14 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Launch Radar</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Protocols that record no token yet, ranked by what a launch would be worth — the implied value is this radar's own claim.</p>
+  </div>
+  <div class="meta" id="meta">Loading the board…</div>
+</header>
+
+<section class="panel model-panel" id="modelPanel">
+  <h2>How the value is worked out</h2>
+  <p>Implied value = TVL × 0.25 × growth × maturity × breadth. Growth follows the 7-day TVL change, maturity follows how long the protocol has run, breadth follows how many chains it runs on. One function scores every row; no name is special-cased. A protocol records no token when its snapshot record carries no token — that is not proof it has none.</p>
+  <div class="sandbox">
+    <h3>Model sandbox — move the sliders, the board re-ranks live</h3>
+    <label>Base multiple <span id="baseVal">0.25</span><input id="baseSlider" type="range" min="0.10" max="0.50" step="0.01" value="0.25"></label>
+    <label>Growth weight <span id="growthVal">0.45</span><input id="growthSlider" type="range" min="0" max="0.90" step="0.05" value="0.45"></label>
+    <label>Breadth weight <span id="breadthVal">0.03</span><input id="breadthSlider" type="range" min="0" max="0.06" step="0.005" value="0.03"></label>
+    <button id="resetModel" type="button">Reset to the board's model</button>
+    <p class="note" id="sandboxNote">Sandbox off — showing the board as scored.</p>
+  </div>
+</section>
+
+<section class="spotlight" id="spotlight">
+  <h2>Top 10 spotlight</h2>
+  <div class="cards" id="spotlightCards"></div>
+</section>
+
+<section class="controls">
+  <input id="search" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="categoryFilter" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chainFilter" aria-label="Chain"><option value="">All chains</option></select>
+  <label class="toggle"><input id="watchlistOnly" type="checkbox"> Watchlist only</label>
+  <span id="count"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th data-sort="rank">Rank</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="category">Category</th>
+        <th data-sort="chains">Chains</th>
+        <th data-sort="tvl_usd">TVL</th>
+        <th data-sort="change_7d">7d</th>
+        <th data-sort="age_days">Age (days)</th>
+        <th data-sort="implied_value_usd">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<section class="set-aside">
+  <h2>Set aside: protocols that already record a token</h2>
+  <p id="liveTokenNote">Protocols whose snapshot record already carries a token are not on this board. They are not worse protocols — they are simply not pre-token, so this radar does not rank them.</p>
+</section>
+
+<aside class="drawer" id="drawer" hidden>
+  <button id="closeDrawer" type="button">Close ×</button>
+  <div id="detail"></div>
+</aside>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
